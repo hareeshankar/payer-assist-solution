@@ -1,0 +1,29 @@
+{
+  "97110": {
+    "policy_name": "Physical Therapy - Therapeutic Exercise",
+    "criteria": [
+      "Documentation of conservative treatment for minimum 4 weeks",
+      "Functional limitations clearly documented",
+      "Treatment plan with measurable goals",
+      "Physician referral required"
+    ]
+  },
+  "72148": {
+    "policy_name": "MRI - Lumbar Spine",
+    "criteria": [
+      "6 weeks of conservative treatment or red flag symptoms",
+      "Documented neurological examination",
+      "Clinical indication supports imaging",
+      "Prior X-ray results reviewed"
+    ]
+  },
+  "95810": {
+    "policy_name": "Sleep Study - Polysomnography",
+    "criteria": [
+      "Epworth Sleepiness Scale score > 10",
+      "Documentation of daytime sleepiness",
+      "Clinical symptoms suggestive of sleep apnea",
+      "BMI and neck circumference documented"
+    ]
+  }
+}

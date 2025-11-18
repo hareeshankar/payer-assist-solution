@@ -1,0 +1,36 @@
+{
+  "PA-2024-12345": {
+    "member_id": "M123456",
+    "service": "MRI - Lumbar Spine",
+    "cpt_code": "72148",
+    "status": "Approved",
+    "decision_date": "2024-10-25",
+    "effective_date": "2024-10-28",
+    "expiry_date": "2024-11-28",
+    "requesting_provider": "Dr. Sarah Williams",
+    "diagnosis": "Low back pain (M54.5)",
+    "units_approved": "1"
+  },
+  "PA-2024-67890": {
+    "member_id": "M789012",
+    "service": "Physical Therapy",
+    "cpt_code": "97110",
+    "status": "Denied",
+    "decision_date": "2024-10-28",
+    "denial_reason": "Medical necessity not established - insufficient conservative treatment documentation",
+    "requesting_provider": "Dr. Michael Chen",
+    "diagnosis": "Shoulder pain (M25.51)",
+    "required_criteria": "Minimum 4 weeks of conservative treatment required"
+  },
+  "PA-2024-11111": {
+    "member_id": "M345678",
+    "service": "Sleep Study",
+    "cpt_code": "95810",
+    "status": "Pending",
+    "submitted_date": "2024-10-29",
+    "pending_reason": "Clinical documentation under review",
+    "requesting_provider": "Dr. Amanda Rodriguez",
+    "diagnosis": "Suspected sleep apnea (G47.30)",
+    "missing_info": "Updated Epworth Sleepiness Scale score needed"
+  }
+}

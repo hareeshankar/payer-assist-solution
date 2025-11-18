@@ -1,0 +1,80 @@
+{
+  "M123456": {
+    "name": "John Doe",
+    "dob": "1975-03-15",
+    "status": "Active",
+    "plan": "PPO Gold",
+    "effective_date": "2024-01-01",
+    "deductible": {
+      "total": 1500,
+      "met": 450
+    },
+    "oop_max": {
+      "total": 5000,
+      "met": 1200
+    },
+    "copays": {
+      "pcp": 25,
+      "specialist": 50,
+      "er": 250
+    },
+    "coverage_details": {
+      "medical": "Active",
+      "pharmacy": "Active",
+      "dental": "Active",
+      "vision": "Active"
+    }
+  },
+  "M789012": {
+    "name": "Jane Smith",
+    "dob": "1982-07-22",
+    "status": "Active",
+    "plan": "HMO Silver",
+    "effective_date": "2024-03-01",
+    "deductible": {
+      "total": 2000,
+      "met": 0
+    },
+    "oop_max": {
+      "total": 6000,
+      "met": 0
+    },
+    "copays": {
+      "pcp": 20,
+      "specialist": 40,
+      "er": 200
+    },
+    "coverage_details": {
+      "medical": "Active",
+      "pharmacy": "Active",
+      "dental": "Not Covered",
+      "vision": "Active"
+    }
+  },
+  "M345678": {
+    "name": "Robert Johnson",
+    "dob": "1968-11-30",
+    "status": "Active",
+    "plan": "EPO Platinum",
+    "effective_date": "2024-01-01",
+    "deductible": {
+      "total": 500,
+      "met": 500
+    },
+    "oop_max": {
+      "total": 3000,
+      "met": 2100
+    },
+    "copays": {
+      "pcp": 15,
+      "specialist": 30,
+      "er": 150
+    },
+    "coverage_details": {
+      "medical": "Active",
+      "pharmacy": "Active",
+      "dental": "Active",
+      "vision": "Active"
+    }
+  }
+}
