@@ -12,6 +12,12 @@ The Unified Payer Assist Solution integrates three critical healthcare workflows
 
 ## ✨ Key Features
 
+### 🤖 Claude API Integration (NEW!)
+- **AI-Enhanced Appeal Letters** - Dynamically generated, personalized appeals
+- **Intelligent Chat Assistant** - Context-aware Q&A on every page
+- **Works Without API** - Graceful fallback to templates
+- See [CLAUDE_API_SETUP.md](CLAUDE_API_SETUP.md) for setup instructions
+
 ### AI-Powered Agents
 - Autonomous workflow execution
 - Multi-system data retrieval
@@ -24,7 +30,7 @@ The Unified Payer Assist Solution integrates three critical healthcare workflows
 - Instant policy compliance checking
 
 ### Document Automation
-- Professional appeal letters
+- Professional appeal letters (AI-enhanced or template)
 - Peer-to-peer review requests
 - Corrected claim summaries
 - Resubmission checklists
@@ -34,6 +40,12 @@ The Unified Payer Assist Solution integrates three critical healthcare workflows
 - Denial pattern analysis
 - Resolution step recommendations
 - Priority-based action items
+
+### Interactive Chat Assistant
+- Available on all three modules
+- Context-aware responses
+- Quick question shortcuts
+- Persistent conversation history
 
 ## 🚀 Quick Start
 
@@ -53,12 +65,21 @@ The Unified Payer Assist Solution integrates three critical healthcare workflows
    pip install -r requirements.txt
    ```
 
-3. Run the application:
+3. **(Optional) Configure Claude API for AI features:**
+   ```bash
+   # Create secrets file
+   cp .streamlit/secrets.toml.example .streamlit/secrets.toml
+
+   # Edit and add your Anthropic API key
+   # See CLAUDE_API_SETUP.md for detailed instructions
+   ```
+
+4. Run the application:
    ```bash
    streamlit run app.py
    ```
 
-4. Open your browser to `http://localhost:8501`
+5. Open your browser to `http://localhost:8501`
 
 ## 📁 Project Structure
 

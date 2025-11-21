@@ -1,6 +1,8 @@
 import streamlit as st
 from agents.claim_denial_agent import ClaimDenialAgent
 from agents.eligibility_agent import EligibilityAgent
+from utils.claude_api import ClaudeAPI
+from utils.chat_widget import render_simple_chat
 
 def render():
     """Render the claim denial resolution page"""
@@ -9,6 +11,7 @@ def render():
 
     claim_agent = ClaimDenialAgent()
     elig_agent = EligibilityAgent()
+    claude_api = ClaudeAPI()
 
     if 'current_claim_id' not in st.session_state:
         st.session_state.current_claim_id = None
@@ -156,7 +159,17 @@ def render():
 
         if st.session_state.show_claim_appeal == "appeal":
             st.markdown("### 📝 Claim Appeal Letter")
-            appeal_letter = claim_agent.generate_appeal_letter(claim_data, denial_analysis)
+
+            # Show Claude API status
+            if claude_api.is_configured():
+                st.success("✨ AI-Enhanced Letter Generation Enabled")
+            else:
+                st.info("💡 Using template mode. Configure Claude API for AI-enhanced letters.")
+
+            # Use Claude API for better appeal letters
+            with st.spinner("Generating appeal letter..."):
+                appeal_letter = claude_api.generate_claim_appeal(claim_data, denial_analysis)
+
             st.text_area("Generated Appeal Letter:", appeal_letter, height=500)
             st.download_button(
                 label="⬇️ Download Appeal Letter",
@@ -191,6 +204,20 @@ def render():
                     file_name=f"Corrected_Claim_{st.session_state.current_claim_id}.txt",
                     mime="text/plain"
                 )
+
+    # Chat Assistant
+    st.markdown("---")
+    st.markdown("---")
+
+    # Set context for chat
+    if st.session_state.claim_data:
+        st.session_state.current_context = {
+            "claim": st.session_state.claim_data,
+            "module": "claim_denial_resolution"
+        }
+
+    with st.expander("💬 AI Assistant - Ask Questions", expanded=False):
+        render_simple_chat()
 
     st.markdown("---")
     with st.sidebar:

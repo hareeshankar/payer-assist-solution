@@ -1,5 +1,6 @@
 import streamlit as st
 from agents.eligibility_agent import EligibilityAgent
+from utils.chat_widget import render_simple_chat
 
 def render():
     """Render the eligibility check page"""
@@ -94,6 +95,20 @@ def render():
         for idx, item in enumerate(coverage_items):
             with cols[idx % 2]:
                 st.markdown(item)
+
+    # Chat Assistant
+    st.markdown("---")
+    st.markdown("---")
+
+    # Set context for chat
+    if check_button and member_id and member_data:
+        st.session_state.current_context = {
+            "member": member_data,
+            "module": "eligibility_check"
+        }
+
+    with st.expander("💬 AI Assistant - Ask Questions", expanded=False):
+        render_simple_chat()
 
     st.markdown("---")
     with st.sidebar:

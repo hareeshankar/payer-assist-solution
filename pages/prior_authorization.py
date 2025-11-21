@@ -1,6 +1,8 @@
 import streamlit as st
 from agents.prior_auth_agent import PriorAuthAgent
 from agents.eligibility_agent import EligibilityAgent
+from utils.claude_api import ClaudeAPI
+from utils.chat_widget import render_simple_chat
 
 def render():
     """Render the prior authorization page"""
@@ -9,6 +11,7 @@ def render():
 
     pa_agent = PriorAuthAgent()
     elig_agent = EligibilityAgent()
+    claude_api = ClaudeAPI()
 
     if 'current_pa_number' not in st.session_state:
         st.session_state.current_pa_number = None
@@ -161,12 +164,25 @@ def render():
             )
         else:
             st.markdown("### 📝 Appeal Letter Draft")
+
+            # Show Claude API status
+            if claude_api.is_configured():
+                st.success("✨ AI-Enhanced Letter Generation Enabled")
+            else:
+                st.info("💡 Using template mode. Configure Claude API for AI-enhanced letters.")
+
             policy_data = pa_agent.get_clinical_policy(st.session_state.auth_data['cpt_code'])
-            appeal_letter = pa_agent.generate_appeal_letter(
-                st.session_state.current_pa_number,
-                st.session_state.auth_data,
-                policy_data
-            )
+
+            # Use Claude API for better appeal letters
+            auth_data_with_number = st.session_state.auth_data.copy()
+            auth_data_with_number['pa_number'] = st.session_state.current_pa_number
+
+            with st.spinner("Generating appeal letter..."):
+                appeal_letter = claude_api.generate_appeal_letter(
+                    auth_data_with_number,
+                    policy_data
+                )
+
             st.text_area("Generated Appeal Letter:", appeal_letter, height=500)
             st.download_button(
                 label="⬇️ Download Appeal Letter",
@@ -174,6 +190,20 @@ def render():
                 file_name=f"Appeal_{st.session_state.current_pa_number}.txt",
                 mime="text/plain"
             )
+
+    # Chat Assistant
+    st.markdown("---")
+    st.markdown("---")
+
+    # Set context for chat
+    if st.session_state.auth_data:
+        st.session_state.current_context = {
+            "prior_auth": st.session_state.auth_data,
+            "module": "prior_authorization"
+        }
+
+    with st.expander("💬 AI Assistant - Ask Questions", expanded=False):
+        render_simple_chat()
 
     st.markdown("---")
     with st.sidebar:
